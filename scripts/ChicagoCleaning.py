@@ -5,7 +5,7 @@ This script imports and cleans the Chicago dataset in order to match the OpenRef
 import pandas as pd
 import numpy as np
 
-Chicago = pd.read_json("data/AIofChicago.jsonl", lines = True) 
+Chicago = pd.read_json("Data/AIofChicago.jsonl", lines = True) 
 Chicago["cleanAY"] = pd.to_numeric(Chicago["main_reference_number"].str.split(".", expand = True)[0], errors = "coerce")
 Chicago["cleanAY"] = np.where(Chicago["cleanAY"] < 1870, None, Chicago["cleanAY"])
 Chicago = Chicago.astype({"cleanAY": "float64"})
