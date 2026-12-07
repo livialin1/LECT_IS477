@@ -65,8 +65,8 @@ def fuse_records(matched_df):
 
 # import datasets
 Artists = pd.read_csv("Data/imports/Cleaned-Artists.csv")
-Chicago = pd.read_csv("results/Cleaned-Chicago.csv")
-Met = pd.read_csv("Cleaned-Met-Objects.csv", keep_default_na = False, na_values = [""]) 
+Chicago = pd.read_csv("Data/Cleaned-Chicago.csv")
+Met = pd.read_csv("Data/imports/Cleaned-Met-Objects.csv", keep_default_na = False, na_values = [""]) 
 
 # preprocessing
 # standardize artist names across all three datasets
@@ -111,5 +111,5 @@ chicago_fused_df = fuse_records(chicago_matched_pairs_df)
 met_fused_df = fuse_records(met_matched_pairs_df)
 
 # export
-chicago_fused_df.to_csv('chicago_fused.csv', index=False)
-met_fused_df.to_csv('met_fused.csv', index=False)
+chicago_fused_df.to_csv('results/chicago_fused.csv', index=False)
+met_fused_df.to_csv('results/met_fused.csv', index=False)

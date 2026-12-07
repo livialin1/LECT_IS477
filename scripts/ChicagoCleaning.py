@@ -10,4 +10,5 @@ Chicago["cleanAY"] = pd.to_numeric(Chicago["main_reference_number"].str.split(".
 Chicago["cleanAY"] = np.where(Chicago["cleanAY"] < 1870, None, Chicago["cleanAY"])
 Chicago = Chicago.astype({"cleanAY": "float64"})
 
-Chicago.to_csv('results/Cleaned-Chicago.csv', index=False)
+Chicago.to_csv('Data/Cleaned-Chicago.csv', index=False)
+
