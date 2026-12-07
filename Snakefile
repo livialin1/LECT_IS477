@@ -16,3 +16,4 @@ rule record_fusion:
         "results/met_fused.csv"
     shell: 
         "python scripts/record_fusion.py"
+
