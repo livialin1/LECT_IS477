@@ -1,0 +1,21 @@
+Assuming unrestricted shared filesystem usage.
+
+SNAKEMAKE
+=========
+  Date: 2026-12-07 13:52:31
+  Workflow ID: 6cd5cbe7-8829-443d-b1f1-43f977442ba3
+  Platform: macOS-26.6.2-arm64-arm-64bit-Mach-O
+  Host: Erins-MacBook-Air-916.local
+  User: erin
+  Snakemake version: 9.27.1
+  Python version: 3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]
+  Command: /opt/miniconda3/bin/snakemake --cores 1
+  Snakefile: /Users/erin/Desktop/LECT_IS477/Snakefile
+  Base directory: /Users/erin/Desktop/LECT_IS477
+  Run directory: /Users/erin/Desktop/LECT_IS477
+  Working directory: /Users/erin/Desktop/LECT_IS477
+  Config file(s): []
+  Config MD5: 99914b932bd37a50b983c5e7c90ae93b
+
+Building DAG of jobs...
+Nothing to be done (all requested files are present and up to date).
