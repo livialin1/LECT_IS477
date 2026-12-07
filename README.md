@@ -5,6 +5,51 @@
 ## Summary
 
 ## Data Profile
+Our project uses three datasets to examine differences in artwork collections and artist representation between the Art Institute of Chicago (AIC) and The Metropolitan Museum of Art (The Met). The datasets include artwork records from both museums and artist information from the Getty Union List of Artist Names. The AIC and Met datasets primarily focus on individual artworks, while Getty ULAN provides standardized information about artists. Combining these sources allows us to connect individual artists with their artwork records and conduct comparative analysis of the two museums’ collections. Each dataset provides different types of information and has distinct structural characteristics, metadata conventions, and limitations. 
+
+1. Art Institute of Chicago Dataset
+Source: https://github.com/art-institute-of-chicago/api-data
+Specific File: https://github.com/art-institute-of-chicago/api-data/blob/main/getting-started/allArtworks.jsonl
+	
+The Art Institute of Chicago provides multiple options for downloading its data, and we chose to use a pre-prepared JSONL file containing records for every artwork in its collection, although with a limited number of features about each piece. The dataset includes artwork title, main reference numbers, departments, and artist titles. JSONL is a structured format where each line represents an individual JSON object, allowing the records to be imported and processed using Python. For example, the dataset can be read using pd.read_json(“name”, lines = True)
+	
+One important characteristic of this dataset is its Main Reference Number field, which comprises the artwork’s accession year, a period, and a number that uniquely identifies the piece. We use this field to extract accession years during the data cleaning process. This was performed in Python and documented in Data-Cleaning-Record-Linkage.ipynb, We also standardized artist names by removing punctuation that could interfere with record linkage across the three datasets.
+	
+Although the selected dataset contains all of the museum’s artworks, its limited number of attributes restricts the amount of information available for analysis. The title, artist name, department, and accession years variables still provide important information for comparing museum collections though. The AIC dataset supports our research questions by providing artwork and artist information that can be used to examine artist representation and acquisition patterns. Its accession years are particularly relevant to our investigation of whether artworks were acquired during or after an artist’s lifetime. 
+	
+Regarding licensing, the data in the AIC repository may have varying licenses depending on the data type and source. Therefore, we must consider the applicable licensing conditions and provide appropriate attribution when using the information.
+
+2. Metropolitan Museum of Art Dataset
+	Source: https://github.com/metmuseum/openaccess
+	Specific File: https://github.com/metmuseum/openaccess/blob/master/MetObjects.csv
+
+The Metropolitan Museum of Art provides an open-dataset that contains information about more than 470,000 pieces of art in its collection. We acquired the dataset as a CSV file, where each row represents an artwork and each column represents an attribute of that artwork. This dataset contains a much wider range of attributes than the Art Institute of Chicago dataset. It includes artwork titles, object numbers, departments, artist names, nationalities, birth and death dates, artwork accession years, mediums, and artwork classifications. The attributes contain categorical variables that describe different elements of the artworks, as well as numerical and textual data.
+
+Object ID is a unique identifier of individual artwork records and Object Number contains important information such as the artwork’s accession year. The Met dataset provides a separate Accession Year field, which differs from the Art Institute of Chicago dataset. There were some missing values and inconsistencies in this field, which we cleaned and processed using OpenRefine. We also removed unnecessary columns and standardized relevant attributes. We have stored the cleaned dataset in our GitHub repository as Data/Cleaned-Met-Objects.csv, and the cleaning operations are documented in Data/met-OpenRefine-history.json.
+
+This dataset supports our research questions because it provides important information about historical periods, artist representation, artistic mediums, and patterns of acquisition. The Artist Display Name field also provides a common attribute that allows us to link the artist records to the artist information that exists within the Getty ULAN dataset. There are a few differences in naming conventions, the completeness of metadata, and the classification systems in the Met and Chicago datasets, which creates some limitations when comparing the collections. 
+
+The Met’s open-access dataset is released under the Creative Commons Zero designation, which allows the data within to be reused, modified, and distributed, and it is not restricted in these ways under copyright. Attribution is not required under CC0, but we identify and cite The Met as the original provider of data. This allows us to maintain transparency and document the provenance of our data.
+
+3. Getty Union List of Artist Names (ULAN) Dataset
+	Source: https://data.getty.edu/
+	Specific Query: 5.19 Artists with Name, Bio, Nationality, Type
+	
+The Getty Union List of Artist Names (ULAN) is a structured vocabulary that gives standardized identifying information about artists. This dataset was acquired by using a predefined query that was available on the Getty vocabularies website and we exported the results as a CSV file. This dataset is stored in our GitHub as Data/Artists.csv. It contains 5 attributes: artist identifier, name, biography, nationality, and record type. This dataset contains artist-level information, unlike the Chicago and Met datasets.
+	
+This dataset is characterized by its standardized representation of various artist identities. The name field provides a common attribute that allows us to link records across the 3 datasets and the ULAN identifiers make the individual artists distinguishable. There were some differences in naming conventions, punctuation, and spelling, which made the record linkage process a bit more complicated. There was also some biographical information that was stored as textual data which meant that some extra processing was necessary to extract some information like artists’ birth and death years.
+	
+This dataset works well with the Chicago and Met datasets because it gives us more information on the artists whose works are in their collections. This information is important because it helps us answer our research questions about artist representation and whether or not artworks were acquired during a certain artist’s lifetime. One limitation is that there is not a matching record in the Getty dataset for every artist represented in the museum collections.
+	
+The Getty ULAN dataset is released under the Open Data Commons Attribution License, which allows use, modification, and redistribution of the data. It does require that proper attribution is given to the original source. In this project, we acknowledge that Getty is the original data provider and we’ve documented the source of the dataset to maintain transparency, reproducibility, and ethical data handling. 
+
+4. Data Science Lifecycle and FAIR Principles
+
+To begin, we identified our data needs based on the research questions that we wanted to answer. Throughout the data discovery and acquisition stage, we pinpointed 3 complementary datasets. We then evaluated whether they were suitable in terms of relevance, accessibility, quality, and if they were useful for comparative analysis. Data cleaning operations were performed to address any missing values, formatting inconsistencies, and naming convention differences. After that, we used schema integration and record linkage to combine the artwork records with artist-level information to allow us to perform comparative analysis of the 2 museums.
+
+Our process was iterative, rather than linear. When inconsistencies were encountered in The Met’s accession year data, we changed our original Python-based approach to OpenRefine.
+
+We incorporated FAIR principles throughout the data science lifecycle. We documented our data sources, organized our project files in GitHub, standardized attributes across the different datasets, and made sure that our code and cleaning operations were preserved. This makes our project transparent, reproducible, and accessible for any research in the future.
 
 ## Data Quality
 
