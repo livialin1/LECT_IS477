@@ -24,7 +24,7 @@ Source: https://github.com/art-institute-of-chicago/api-data
 
 Specific File: https://github.com/art-institute-of-chicago/api-data/blob/main/getting-started/allArtworks.jsonl
 	
-The Art Institute of Chicago provides multiple options for downloading its data, and we chose to use a pre-prepared JSONL file containing records for every artwork in its collection, although with a limited number of features about each piece. The dataset includes artwork title, main reference numbers, departments, and artist titles. JSONL is a structured format where each line represents an individual JSON object, allowing the records to be imported and processed using Python. For example, the dataset can be read using pd.read_json(“name”, lines = True)
+The Art Institute of Chicago provides multiple options for downloading its data, and we chose to use a pre-prepared JSONL file containing records for every artwork in its collection, although with a limited number of features about each piece. The dataset includes artwork title, main reference numbers, departments, and artist titles. JSONL is a structured format where each line represents an individual JSON object, allowing the records to be imported and processed using Python. For example, the dataset can be read using `pd.read_json(“name”, lines = True)`
 	
 One important characteristic of this dataset is its Main Reference Number field, which comprises the artwork’s accession year, a period, and a number that uniquely identifies the piece. We use this field to extract accession years during the data cleaning process. This was performed in Python and first documented in [Data-Cleaning-Record-Linkage.ipynb](Code/Data-Cleaning-Record-Linkage.ipynb), We also standardized artist names by removing punctuation that could interfere with record linkage across the three datasets.
 	
@@ -71,7 +71,7 @@ Datasets were evaluated based on the four dimensions of data quality: accuracy, 
 
 ### Pre-Integration Data Quality Assessment 
 
-**Accuracy:** Some accession years in The Met dataset were greater than 2026, which is not possible. To fill in any missing values, we pulled information from the Credit Line and Object Number attributes. In the Getty dataset, artist birth and death years had varying formats and were textual. We converted birth and death years into numerical values, and checked the age of death for any artists who had both values available. Anyone whose calculated age at death was either greater than 120 or negative was flagged to be checked by hand.
+**Accuracy:** Some accession years in The Met dataset were greater than 2026, which is not possible. To fill in any missing values, we pulled information from the Credit Line and Object Number attributes. In the Getty dataset, artist birth and death years had varying formats and were textual. We converted birth and death years into numerical values, and checked the age of death for any artists who had both values available. Anyone whose calculated age at death was either greater than 120 or negative was flagged to be checked by hand. These errors were largely caused by data entry errors, which raises some overall data quality concerns for records that might not have been caught by these checks.
 
 **Completeness:** We specifically checked the datasets for null values. In The Met dataset a number of records were missing accession years and a lot of them did not have titles. For records where titles of artworks were missing, we filled in the field with the corresponding Object Name. As mentioned earlier, missing Accession Year values were pulled from the Credit Line and Object Number attributes where possible. It was difficult to get the artists’ birth and death years from the Getty dataset because of differences in formatting. Some of the biographies only stated when the artist was active, and not when they were actually born or passed. 
 
@@ -93,6 +93,25 @@ Datasets were evaluated based on the four dimensions of data quality: accuracy, 
 
 After cleaning the datasets, we fused the institutions' datasets with a dataset providing more information about artists. The datasets were preprocessed to include the columns we desired; then, using record linkage, the datasets were linked on the cleaned artist names column. Lastly, the art institutions datasets were both fused with the artists dataset matching their title, reference number, department, accession year, and artist information. The resulting datasets are used to answer our questions in the findings section. 
 
+Initial data cleaning on The Met and Artists datasets was performed in OpenRefine, as there were many varying formats to extract information from. The Met was majorly pared down from over 50 variables into the 6 that matched the AIC dataset. These resulting columns were:
+
+| Variable Description | Art Institute of Chicago | The Met |
+| -------------------- | ------------------------ | ------- | 
+| Dataset ID | id | Object ID | 
+| Museum ID  | main_reference_number | Object Number |
+| Title | title | Clean_Title (Title) | 
+| Department | department_title | Department | 
+| Artist Name | artist_title | Artist Display Name | 
+| Accession Year | cleanAY | AY_Clean (Original_AccessionYear) |
+
+The Museum ID was often comprised of Accession Year and a unique identifier, which was the main extraction source of Accession Year. The parenthetical values in The Met column are also source columns, which were kept for reference.  
+
+The process to achieve these columns for Chicago was easy, as the first 5 variables came with the dataset. The only cleaning needed was to extract the Accession Year from the Museum ID, and remove any values that were prior to the museum’s existence, as there were a few values that did not follow the expected format and started with non-year numbers. This was performed in python, and is available as [ChicagoCleaning.py](scripts/ChicagoCleaning.py).
+
+The Met was a more complicated process, with the initial dataset available on [the Met's GitHub](https://github.com/metmuseum/openaccess/blob/master/MetObjects.csv), and cleaning performed in OpenRefine, with the history being stored [met-OpenRefine-history.json](Data/imports/met-OpenRefine-history.json). The columns were first pared down to relevant columns, and then extraction of Accession Year was performed. The starting point was the Accession Year column (stored in the exported dataset as Original_AccessionYear). Any values greater than 2026 were removed, and then extraction from other columns was performed. The main source was the Object Number, whose first number was often the Accession Year. In cases where this was not true (such as values of “X”, “2”, or another non-numeric value), the Credit Line variable (removed before export) was checked, as it sometimes contained the date sold/gifted. The resulting dataset is available as [Cleaned-Met-Objects.csv](Data/imports/Cleaned-Met-Objects.csv)
+
+A separate process was cleaning the Artists dataset. Although the source dataset is no longer easily accessible on their website, it is available in our GitHub as [Artists.csv](Data/imports/Artists.csv). Cleaning was performed in OpenRefine, with history available in [met-OpenRefine-history.json](Data/imports/met-OpenRefine-history.json). The main goal was extraction of the artist's birth and death years. This was done from the bio column, which holds various basic information about the artist. The main struggle was that not all artists had birth and death dates, and some artists had other dates, such as when they were “active” or “flourishing”. This meant that I had to carefully extract only the birth and death dates, and avoid these other values. After extracting the years, I checked that the calculated age at death was reasonable for records which had both available. I hand-checked any negative values and values over 120, and found that most were data entry errors. This raises concerns of data quality that were not caught by these checks, which will be addressed in the Future Work section. The resulting dataset was saved as [Cleaned-Artists.csv](Data/imports/Cleaned-Artists.csv). 
+
 ## Findings
 #### 1. How does the distribution of artworks across various historical periods differ from museum to museum? ####
 ![A bar chart showing the distribution of artworks across historical periods.](/results/Historicalperiod.png)
@@ -102,7 +121,9 @@ The visualization shows that both the Met and the Art Institute of Chicago have 
 #### 2. How does the representation of prominent artists differ across the museums based on the number of artworks that are attributed to each artist?
 ![A bar chart showing the top 10 artists by total artworks, stratified across The Met and the Art Institute of Chicago.](/results/topartists.png)
 
-This first visualization shows the top ten artists by total artworks (across both museums), and where their artworks are located. Walker Evans has a staggering 7652 artworks at The Met alone, and leads this metric by far. Part of the reason he has so many pieces is that he was a photographer, and a significant portion of his catalogue was shot while working for the federal government. Outside of Walker Evans, we can see that the other top artists tend to have pieces present at both museums, and neither museum seems to have a monopoly over in this ranking. One point of interest is that the artists with the most pieces are not necessarily the most well known. For example, Claude Monet has only 88 pieces across The Met and the AIC, 41 and 47 pieces respectively, landing only as the artist with the 240th-most pieces. 
+This first visualization shows the top ten artists by total artworks (across both museums), and where their artworks are located. Walker Evans has a staggering 7652 artworks at The Met alone, and leads this metric by far. Part of the reason he has so many pieces is that he was a photographer, and a significant portion of his catalogue was shot while working for the federal government[^1]. Outside of Walker Evans, we can see that the other top artists tend to have pieces present at both museums, and neither museum seems to have a monopoly over in this ranking. One point of interest is that the artists with the most pieces are not necessarily the most well known. For example, Claude Monet has only 88 pieces across The Met and the AIC, 41 and 47 pieces respectively, landing only as the artist with the 240th-most pieces. 
+
+[^1]: Information about Walker Evans from here: https://www.metmuseum.org/essays/walker-evans-1903-1975 
 
 ![A bar chart showing the percent of artists by number of pieces at the museums, integers from 1-10 and grouped for 11+.](/results/piecesperartist.png)
 
@@ -145,5 +166,3 @@ The Metropolitan Museum of Art Dataset: https://github.com/metmuseum
 The Art Institute of Chicago Dataset: https://github.com/art-institute-of-chicago/api-data
 
 Artists dataset: https://vocab.getty.edu/
-
-https://www.metmuseum.org/essays/walker-evans-1903-1975 
