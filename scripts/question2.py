@@ -77,6 +77,7 @@ plt.ylabel("Percentage of Artists")
 plt.xticks(rotation = "horizontal")
 plt.legend(title = "Museum")
 plt.grid(axis = "y", linestyle = "--", alpha = 0.5)
+plt.tight_layout()
 plt.savefig('results/piecesperartist.png')
 
 ax = most_total.head(10).drop(columns = "Total Number of Pieces").reset_index(drop = True).plot(
@@ -88,9 +89,10 @@ ax = most_total.head(10).drop(columns = "Total Number of Pieces").reset_index(dr
 plt.title("Distribution of Number of Art Pieces per Artist")
 plt.xlabel("Number of Art Pieces")
 plt.ylabel("Percentage of Artists")
-plt.xticks(ticks = np.arange(0, 10), labels = most_total["Name"].head(10).to_list(), rotation = 45)
+plt.xticks(ticks = np.arange(0, 10), labels = most_total["Name"].head(10).to_list(), rotation = 45, ha = "right")
 plt.legend(title = "Museum")
 plt.grid(axis = "y", linestyle = "--", alpha = 0.5)
+plt.tight_layout()
 plt.savefig("results/topartists.png")
 
 with open('results/question2_results.txt', "wt") as f:

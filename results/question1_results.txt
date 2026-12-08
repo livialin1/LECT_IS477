@@ -3,17 +3,17 @@ How does the distribution of artists across historical periods differ between mu
 Historical Period Count
                                 The Met  Art Institute of Chicago
 Before 500                            0                         0
-Medieval (500-1499)                  52                        17
-Early Modern (1500-1799)           1705                      1105
-19th Century (1800-1899)           1998                      1282
-Early 20th Century (1900-1945)     1606                      1265
-Contemporary (1946 onward)         1224                      1121
+Medieval (500-1499)                 171                        25
+Early Modern (1500-1799)          14922                      9702
+19th Century (1800-1899)          20776                     13004
+Early 20th Century (1900-1945)    24311                     14055
+Contemporary (1946 onward)         9738                     16562
 
 Historical Period Percentage
                                 The Met  Art Institute of Chicago
 Before 500                         0.00                      0.00
-Medieval (500-1499)                0.43                      0.20
-Early Modern (1500-1799)          13.97                     13.07
-19th Century (1800-1899)          16.37                     15.16
-Early 20th Century (1900-1945)    13.16                     14.96
-Contemporary (1946 onward)        10.03                     13.26
+Medieval (500-1499)                0.17                      0.03
+Early Modern (1500-1799)          15.01                     12.19
+19th Century (1800-1899)          20.89                     16.34
+Early 20th Century (1900-1945)    24.45                     17.66
+Contemporary (1946 onward)         9.79                     20.81

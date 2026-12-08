@@ -1,3 +1,13 @@
+rule runall:
+    input:
+        "results/question1_results.txt",
+        "results/historicalperiodbreakdown.png",
+        "results/piecesperartist.png",
+        "results/topartists.png",
+        "results/question2_results.txt",
+        "results/mediumbreakdown.png",
+        "results/question3_results.txt"
+
 rule ChicagoCleaning:
     input: 
         "Data/imports/AIofChicago.jsonl"
