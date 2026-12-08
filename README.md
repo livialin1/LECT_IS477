@@ -9,6 +9,7 @@ Our project uses three datasets to examine differences in artwork collections an
 
 1. Art Institute of Chicago Dataset
 Source: https://github.com/art-institute-of-chicago/api-data
+
 Specific File: https://github.com/art-institute-of-chicago/api-data/blob/main/getting-started/allArtworks.jsonl
 	
 The Art Institute of Chicago provides multiple options for downloading its data, and we chose to use a pre-prepared JSONL file containing records for every artwork in its collection, although with a limited number of features about each piece. The dataset includes artwork title, main reference numbers, departments, and artist titles. JSONL is a structured format where each line represents an individual JSON object, allowing the records to be imported and processed using Python. For example, the dataset can be read using pd.read_json(“name”, lines = True)
@@ -21,6 +22,7 @@ Regarding licensing, the data in the AIC repository may have varying licenses de
 
 2. Metropolitan Museum of Art Dataset
 	Source: https://github.com/metmuseum/openaccess
+
 	Specific File: https://github.com/metmuseum/openaccess/blob/master/MetObjects.csv
 
 The Metropolitan Museum of Art provides an open-dataset that contains information about more than 470,000 pieces of art in its collection. We acquired the dataset as a CSV file, where each row represents an artwork and each column represents an attribute of that artwork. This dataset contains a much wider range of attributes than the Art Institute of Chicago dataset. It includes artwork titles, object numbers, departments, artist names, nationalities, birth and death dates, artwork accession years, mediums, and artwork classifications. The attributes contain categorical variables that describe different elements of the artworks, as well as numerical and textual data.
@@ -33,6 +35,7 @@ The Met’s open-access dataset is released under the Creative Commons Zero desi
 
 3. Getty Union List of Artist Names (ULAN) Dataset
 	Source: https://data.getty.edu/
+
 	Specific Query: 5.19 Artists with Name, Bio, Nationality, Type
 	
 The Getty Union List of Artist Names (ULAN) is a structured vocabulary that gives standardized identifying information about artists. This dataset was acquired by using a predefined query that was available on the Getty vocabularies website and we exported the results as a CSV file. This dataset is stored in our GitHub as [Artists.csv](Data/imports/Artists.csv). It contains 5 attributes: artist identifier, name, biography, nationality, and record type. This dataset was also pulled in to OpenRefine for cleaning, as well as extraction of birth and death years of the artists. The resulting dataset is available as [Cleaned-Artists.csv](Data/imports/Cleaned-Artists.csv), and the corresponding OpenRefine history as [artists-OpenRefine-history.json](Data/imports/artists-OpenRefine-history.json). This dataset contains artist-level information, unlike the Chicago and Met datasets. 
