@@ -189,7 +189,7 @@ The Art Institute’s was downloaded from [their GitHub](https://github.com/art-
 We check the hashes of the files at three points: import, cleaning, and fusing. The code for these can be found in [hashing.py](scripts/hashing.py), [checkimports.py](scripts/checkimports.py), [ChicagoCleaning.py](scripts/ChicagoCleaning.py), and [checkfused.py](scripts/checkfused.py). 
 
 ### Snakemake
-The snakemake file is available at [Snakefile](Snakefile), and contains a runall rule as the first rule. 
+The snakemake file is available at [Snakefile](Snakefile), and contains a runall rule as the first rule. If needed there is [requirements.txt](requirements.txt). 
 
 The outputs include cleaned data, fused data, tabular forms of our analysis, charts from our analysis, and information on the hashing. 
 
