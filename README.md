@@ -1,4 +1,4 @@
-# Title
+# Understanding Art Institutions: The Metropolitan Museum of Art and the Art Institute of Chicago
 
 ## Contributors
 Erin Farraday, Livia Lin, Carlee White, Tiffany Chang
