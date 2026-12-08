@@ -52,6 +52,27 @@ Our process was iterative, rather than linear. When inconsistencies were encount
 We incorporated FAIR principles throughout the data science lifecycle. We documented our data sources, organized our project files in GitHub, standardized attributes across the different datasets, and made sure that our code and cleaning operations were preserved. This makes our project transparent, reproducible, and accessible for any research in the future.
 
 ## Data Quality
+Datasets were evaluated based on the four dimensions of data quality: accuracy, completeness, consistency, and timeliness. By assessing these different dimensions, we were able to determine which cleaning operations were necessary and whether datasets were adequate for integration and analysis. Due to the fact that we used OpenRefine, data quality and cleaning were more fluid and were completed simultaneously, so we did not necessarily document every assessment individually. The OpenRefine operations are located in the exported JSON history files.
+
+Pre-Integration Data Quality Assessment - 
+
+Accuracy: Some accession years in The Met dataset were greater than 2026, which is not possible. In the Getty dataset, artist birth and death years had varying formats and were textual.
+
+Completeness: We specifically checked the datasets for null values. In The Met dataset a number of records were missing accession years and a lot of them did not have titles. It was difficult to get the artists’ birth and death years from the Getty dataset because of differences in formatting. Some of the biographies only stated when the artist was active, and not when they were actually born or passed. 
+
+Consistency: Some inconsistencies in artist naming conventions, accession year formats, and schemas were identified. In the Getty dataset, artist names were often recorded in last-name-first format and the museum datasets’ formats typically listed first names first. Differences like this needed to be standardized before record linkage, integration, and ultimately analysis. 
+
+Timeliness: Our selected datasets do not contain record-level modification dates consistently, so we can’t be sure of exact timeliness. Our findings in this project only reflect the metadata available at acquisition. Historical artist and artwork information is up to date, but museums continuously add new artworks and update the metadata that exists right now.
+
+Post-Integration Data Quality Assessment - 
+
+Accuracy: To improve the accuracy of accession years in the met dataset, we pulled information from the Credit Line and Object Number attributes. In the Getty dataset, we converted birth and death years into numerical values.
+
+Completeness: For records in The Met dataset where titles of artworks were missing, we filled in the field with the corresponding Object Name. As previously mentioned, we also addressed missing accession years by using information found in the Credit Line and Object Number attributes. In the Getty dataset, we used available data from the biographies to fill the birth and death year attributes, but there were still some missing values after this process.
+
+Consistency: We standardized accession years in The Met dataset and birth and death years in the Getty dataset into numerical values. We also added a Basic Nationality column. 
+
+Timeliness: After integration, the timeliness of this data remains the same. It only shows the information that was available at acquisition and fully depends on how current the original source is.
 
 ## Data Cleaning
 
