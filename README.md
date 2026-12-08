@@ -153,26 +153,41 @@ Throughout this project, we learn that integrating datasets from multiple source
 
 An important lesson we learned is the value of standardizing information. As mentioned before, we utilized different datasets within our project, naturally leading to many differences that we had to unify before the data could be analyzed. Thus, learning to standardize data led to consistent, easy-to-use data that allowed us to connect different records for additional information. 
 	
-There are several ways that this project could be continued in the future. First, the artist matching process could be improved by adding additional identifiers that would provide a stronger basis for identifying artists across collections. Future work could also include a manual review of uncertain matches to improve the reliability of the combined dataset. This would allow for an improved efficiency and accuracy to the matches. Second, future research could expand and include more museums and cultural institutions (or just more data in general). Including more collections would provide a broader perspective on how different institutions represent artists throughout historical periods, nationalities, and artistic practices. Our project currently only uses a small amount of data sources, and expanding that could potentially bring insightful results that could be used as a better representation of the bigger population.
+There are several ways that this project could be continued in the future. First, the artist matching process could be improved by adding additional identifiers that would provide a stronger basis for identifying artists across collections. We initially blocked our data using only the first 3 letters of the standardized name, but due to runtime (and knowing that graders have to run our code), we added a second block on the first three letters of the last word in the standardized name. This reduced runtime to a much more reasonable period, but did lose some matches. In the future, a better blocking system (or just removing the secondary block) could improve data quality.
+
+Future work could also include a manual review of uncertain matches to improve the reliability of the combined dataset. This would allow for an improved efficiency and accuracy to the matches. Second, future research could expand and include more museums and cultural institutions (or just more data in general). Including more collections would provide a broader perspective on how different institutions represent artists throughout historical periods, nationalities, and artistic practices. Our project currently only uses a small amount of data sources, and expanding that could potentially bring insightful results that could be used as a better representation of the bigger population.
+
+Another place more data could be beneficial would be in the Artists dataset from Getty. During data cleaning we found some issues in accuracy, which we believe to have largely been caused from data entry errors. Many of these were manually caught during our process, but a secondary validation source, such as WikiData, could be beneficial, and may fill in both missing values in our current Artists dataset, as well as possibly provide additional artists.
 	
-Another potential path in future research is that we could potentially figure out a standard way to replace or handle missing values. It’s generally normal for missing values to be present in datasets and the amount would only increase if more data is incorporated into the research. Having a suitable, consistent way to handle the missing information could be important in ensuring that the data remains unbiased. Since we only consider two institutions in this research, there isn’t much of an issue regarding this aspect, however, future improvements in this area could be a good overall development. 
+Another potential path in future research is that we could figure out a standard way to replace or handle missing values. It’s generally normal for missing values to be present in datasets and the amount would only increase if more data is incorporated into the research. Having a suitable, consistent way to handle the missing information could be important in ensuring that the data remains unbiased. Since we only consider two institutions in this research, there isn’t much of an issue regarding this aspect, however, future improvements in this area could be a good overall development. 
 	
 Future work could also focus on continuing the consistency of our current reproducibility and accessibility. While our project does provide sufficient documentation to allow reproducibility, it would be important to continue documenting if this research is to be expanded in the future. Detailed documentation of new data acquisition, cleaning, how record linkage would be modified would allow others to understand and repeat the process. Preserving the original datasets alongside cleaned versions would make it easier to track modifications and verify results. 
 	
 Overall, this project provided valuable experience working with real world museum datasets and demonstrated how data integration can support analysis. By combining these datasets, we were able to create a more connected view of artists represented across institutions. Future improvements in artist matching, missing data handling, data reproducibility could make the integrated data more comprehensive for detailed research into museum collections.
 
-
 ## Challenges
 A challenge we encountered was that the data was a lot messier than expected. In the Met’s database there were about 4000 missing values (0.82%) in the Accession Year column. This is a fairly small proportion, but we expected cleaning to be easy using the Object Number, which we expected to have the Accession Year at the beginning. However, a lot of the Object Numbers deviated from the expected forms. We were able to pull some additional Accession Years from the Credit Line information, which credited the source who gave the object to the museum. We tried to clean this in python initially, but pivoted to using OpenRefine when we realized it was more complex than we thought.
 
 The cleaning was made more difficult by a lower data quality than we were expecting in both datasets. We were expecting the data to be very standard since the sources (The Art Institute and The Met) are both very esteemed institutions, but there were many deviations within it.
+
 Another challenge that we encountered was that each dataset had a different structure and different attributes. The Met dataset contained vast metadata about individual artworks, but the Art Institute of Chicago dataset had more limited attributes. Because of this, it was harder to compare certain characteristics directly between the 2 museums. Since not all information available in one was available in the other, we had to decide which attributes could be compared meaningfully. It was also important to take into consideration how these limitations could potentially affect our research questions.
 
 There were some inconsistencies in the way that artist names were recorded across the 3 datasets including differences in punctuation, formatting and naming conventions. Some of these inconsistencies were addressed by standardizing artist names, however, if we were to match records based solely on names, there was a possibility that different artists would be incorrectly linked or valid matches would not be identified. Data cleaning is extremely important prior to any integration being done for this reason.
 
 We also encountered some challenges presented by the fact that there were differences in size, scope, and the collecting processes across the different museums. If there was a greater number of artworks contributed by a certain artist in one museum , it does not automatically mean that this specific artist was more significant to that museum. It is important to recognize that these discrepancies may reflect acquisition histories or variations in the completeness of metadata.
 
+Runtime proved a large struggle during the testing of our code. Blocking was employed, and was expanded to two keys in order to reduce runtime to a reasonable time. This lost some matched pairs, but we felt it was worth it for the experience, rather than having an almost 20-minute runtime anytime we needed to edit or test something. 
+
 ## Reproducing
+### Imports and Cleaning
+The initial download of the Artists dataset is no longer available, but the original file is available as [Artists.csv](Data/imports/Artists.csv). This was then processed in OpenRefine with history [artists-OpenRefine-history.json](Data/imports/artists-OpenRefine-history.json), and output [Cleaned-Artists.csv](Data/imports/Cleaned-Artists.csv).
+
+The Met’s dataset was downloaded from [their GitHub](https://github.com/metmuseum/openaccess/blob/master/MetObjects.csv), then processed in OpenRefine with history [met-OpenRefine-history.json](Data/imports/met-OpenRefine-history.json) and output [Cleaned-Met-Objects.csv](Data/imports/Cleaned-Met-Objects.csv). 
+
+The Art Institute’s was downloaded from [their GitHub](https://github.com/art-institute-of-chicago/api-data/blob/main/getting-started/allArtworks.jsonl) as a .jsonl file. 
+
+### Snakemake
+The snakemake file is available at [Snakefile](Snakefile), and contains a runall rule as the first rule. 
 
 ## References
 The Metropolitan Museum of Art Dataset: https://github.com/metmuseum 
@@ -180,3 +195,5 @@ The Metropolitan Museum of Art Dataset: https://github.com/metmuseum
 The Art Institute of Chicago Dataset: https://github.com/art-institute-of-chicago/api-data
 
 Artists dataset: https://vocab.getty.edu/
+
+OpenRefine software: https://openrefine.org
