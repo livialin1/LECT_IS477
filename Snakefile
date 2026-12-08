@@ -27,6 +27,18 @@ rule question1:
     shell:
         "python scripts/question1.py"
 
+rule question2:
+    input:
+        "results/met_fused.csv",
+        "results/chicago_fused.csv"
+    output:
+        "results/piecesperartist.png",
+        "results/topartists.png",
+        "results/question2_results.txt"
+    shell:
+        "python scripts/question2.py"
+
+
 rule question3:
     input:
         "results/met_fused.csv",

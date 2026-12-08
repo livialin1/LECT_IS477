@@ -1,0 +1,44 @@
+How does the representation of prominent artists differ across the museums based on the number of artworks that are attributed to each artist?
+
+Number of Art Pieces per Artist
+                      The Met  Art Institute of Chicago
+Number of Art Pieces                                   
+1                        4845                      3223
+2                        2041                      1315
+3                         912                       592
+4                         690                       463
+5                         355                       247
+6                         349                       253
+7                         213                       138
+8                         218                       140
+9                         139                       105
+10                        128                       109
+11+                      1344                      1200
+
+Number of Art Pieces per Artist by Percent
+                      The Met  Art Institute of Chicago
+Number of Art Pieces                                   
+1                      43.128                    41.400
+2                      18.168                    16.891
+3                       8.118                     7.604
+4                       6.142                     5.947
+5                       3.160                     3.173
+6                       3.107                     3.250
+7                       1.896                     1.773
+8                       1.941                     1.798
+9                       1.237                     1.349
+10                      1.139                     1.400
+11+                    11.980                    15.439
+
+Top 10 Most Represented Artists
+                           Name  Number of Pieces at The Met  Number of Pieces at the Art Institute of Chicago  Total Number of Pieces
+0                  Walker Evans                         7652                                               233                    7885
+1                Jacques Callot                         1034                                               594                    1628
+10       James McNeill Whistler                          512                                              1097                    1609
+3    Giovanni Battista Piranesi                          931                                               198                    1129
+2                Reginald Marsh                         1006                                                71                    1077
+4                Albrecht Dürer                          727                                               259                     986
+16           Katsushika Hokusai                          361                                               558                     919
+114               Edward Weston                           87                                               771                     858
+712                Jasper Johns                           12                                               846                     858
+20                André Kertész                          270                                               576                     846

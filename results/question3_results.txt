@@ -2,20 +2,20 @@ How does the distribution of artistic mediums, such as painting, sculpture, and 
 
 Medium Count 
                                    The Met  Art Institute of Chicago
-Painting                              6049                      4232
-Sculpture                             1365                       968
-Photography                           1273                      1069
-Printmaking / Engraving / Etching     2001                      1721
-Drawing / Illustration                1112                       874
-Architecture                           751                       550
-Design / Decorative Arts               902                       494
+Painting                             42730                     37764
+Sculpture                             7606                      9875
+Photography                          23560                     17793
+Printmaking / Engraving / Etching    26892                     27624
+Drawing / Illustration               11230                      9440
+Architecture                          7782                      5263
+Design / Decorative Arts              7517                      2735
 
 Medium Percentage 
                                    The Met  Art Institute of Chicago
-Painting                             49.56                     50.05
-Sculpture                            11.18                     11.45
-Photography                          10.43                     12.64
-Printmaking / Engraving / Etching    16.39                     20.35
-Drawing / Illustration                9.11                     10.34
-Architecture                          6.15                      6.50
-Design / Decorative Arts              7.39                      5.84
+Painting                             42.97                     47.44
+Sculpture                             7.65                     12.41
+Photography                          23.69                     22.35
+Printmaking / Engraving / Etching    27.04                     34.70
+Drawing / Illustration               11.29                     11.86
+Architecture                          7.83                      6.61
+Design / Decorative Arts              7.56                      3.44

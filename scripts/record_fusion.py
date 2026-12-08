@@ -87,14 +87,14 @@ artists_clean = (
 chicago_artists = (
     Chicago
     .dropna(subset = ["clean_artist"])
-    .drop_duplicates(subset = ["clean_artist"])
+    #.drop_duplicates(subset = ["clean_artist"])
     .reset_index(drop=True)
 )
 
 met_artists = (
     Met
     .dropna(subset = ["clean_artist"])
-    .drop_duplicates(subset = ["clean_artist"])
+    #.drop_duplicates(subset = ["clean_artist"])
     .reset_index(drop=True)
 )
 
