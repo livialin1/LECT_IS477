@@ -1,2 +1,2 @@
-INFO: Computed hash matches expected hash forresults/met_fused.csv
-INFO: Computed hash matches expected hash forresults/chicago_fused.csv
+INFO: Computed hash matches expected hash for results/met_fused.csv
+INFO: Computed hash matches expected hash for results/chicago_fused.csv
