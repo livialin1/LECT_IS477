@@ -86,7 +86,7 @@ The visualization shows that both the Met and the Art Institute of Chicago have 
 
 This first visualization shows the top ten artists by total artworks (across both museums), and where their artworks are located. Walker Evans has a staggering 7652 artworks at The Met alone, and leads this metric by far. Part of the reason he has so many pieces is that he was a photographer, and a significant portion of his catalogue was shot while working for the federal government. Outside of Walker Evans, we can see that the other top artists tend to have pieces present at both museums, and neither museum seems to have a monopoly over in this ranking. One point of interest is that the artists with the most pieces are not necessarily the most well known. For example, Claude Monet has only 88 pieces across The Met and the AIC, 41 and 47 pieces respectively, landing only as the artist with the 240th-most pieces. 
 
-![A bar chart showing the percent of artists by number of pieces at the museums, integers from 1-10 and grouped for 11+.](/results/piecesperpartis.png)
+![A bar chart showing the percent of artists by number of pieces at the museums, integers from 1-10 and grouped for 11+.](/results/piecesperartist.png)
 
 Next, we inspected how many pieces most artists had. We find out that at both museums, over 40% of artists represented have only one artwork. Overall, both museums have a similarly shaped distribution, but the AIC tends to have more pieces per artist. This can most easily be seen in the difference for one piece, and 11+ pieces. The cutoff of “11+” was decided by where the percentage at both The Met and AIC dropped below one, and it ended up segmenting nicely at 10. The Met has ~12% of artists having more than 10 pieces, where the AIC has ~15%. 
 
