@@ -174,7 +174,7 @@ Another challenge that we encountered was that each dataset had a different stru
 
 There were some inconsistencies in the way that artist names were recorded across the 3 datasets including differences in punctuation, formatting and naming conventions. Some of these inconsistencies were addressed by standardizing artist names, however, if we were to match records based solely on names, there was a possibility that different artists would be incorrectly linked or valid matches would not be identified. Data cleaning is extremely important prior to any integration being done for this reason.
 
-We also encountered some challenges presented by the fact that there were differences in size, scope, and the collecting processes across the different museums. If there was a greater number of artworks contributed by a certain artist in one museum , it does not automatically mean that this specific artist was more significant to that museum. It is important to recognize that these discrepancies may reflect acquisition histories or variations in the completeness of metadata.
+We also encountered some challenges presented by the fact that there were differences in size, scope, and the collecting processes across the different museums. If there was a greater number of artworks contributed by a certain artist in one museum, it does not automatically mean that this specific artist was more significant to that museum. It is important to recognize that these discrepancies may reflect acquisition histories or variations in the completeness of metadata.
 
 Runtime proved a large struggle during the testing of our code. Blocking was employed, and was expanded to two keys in order to reduce runtime to a reasonable time. This lost some matched pairs, but we felt it was worth it for the experience, rather than having an almost 20-minute runtime anytime we needed to edit or test something. 
 
@@ -186,8 +186,12 @@ The Met’s dataset was downloaded from [their GitHub](https://github.com/metmus
 
 The Art Institute’s was downloaded from [their GitHub](https://github.com/art-institute-of-chicago/api-data/blob/main/getting-started/allArtworks.jsonl) as a .jsonl file. 
 
+We check the hashes of the files at three points: import, cleaning, and fusing. The code for these can be found in [hashing.py](scripts/hashing.py), [checkimports.py](scripts/checkimports.py), [ChicagoCleaning.py](scripts/ChicagoCleaning.py), and [checkfused.py](scripts/checkfused.py). 
+
 ### Snakemake
 The snakemake file is available at [Snakefile](Snakefile), and contains a runall rule as the first rule. 
+
+The outputs include cleaned data, fused data, tabular forms of our analysis, charts from our analysis, and information on the hashing. 
 
 ## References
 The Metropolitan Museum of Art Dataset: https://github.com/metmuseum 
