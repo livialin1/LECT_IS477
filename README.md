@@ -94,7 +94,7 @@ This first visualization shows the top ten artists by total artworks (across bot
 Next, we inspected how many pieces most artists had. We find out that at both museums, over 40% of artists represented have only one artwork. Overall, both museums have a similarly shaped distribution, but the AIC tends to have more pieces per artist. This can most easily be seen in the difference for one piece, and 11+ pieces. The cutoff of “11+” was decided by where the percentage at both The Met and AIC dropped below one, and it ended up segmenting nicely at 10. The Met has ~12% of artists having more than 10 pieces, where the AIC has ~15%. A tabular version of these two visualizations is available in [question2_results.txt](/results/question2_results.txt).
 
 #### 3. How does the distribution of artistic mediums, such as painting, sculpture, and photography vary across the institutions?
-
+![A bar chart showing the distribution of mediums by art institution.](/results/mediumbreakdown.png)
 
 ## Future Work
 
