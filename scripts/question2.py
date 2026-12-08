@@ -86,9 +86,9 @@ ax = most_total.head(10).drop(columns = "Total Number of Pieces").reset_index(dr
     width = 0.8
 )
 
-plt.title("Distribution of Number of Art Pieces per Artist")
-plt.xlabel("Number of Art Pieces")
-plt.ylabel("Percentage of Artists")
+plt.title("Number of Artist's Pieces in Each Museum's Catalogue")
+plt.xlabel("Artist")
+plt.ylabel("Number of Pieces")
 plt.xticks(ticks = np.arange(0, 10), labels = most_total["Name"].head(10).to_list(), rotation = 45, ha = "right")
 plt.legend(title = "Museum")
 plt.grid(axis = "y", linestyle = "--", alpha = 0.5)
