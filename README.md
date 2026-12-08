@@ -96,6 +96,8 @@ Next, we inspected how many pieces most artists had. We find out that at both mu
 #### 3. How does the distribution of artistic mediums, such as painting, sculpture, and photography vary across the institutions?
 ![A bar chart showing the distribution of mediums by art institution.](/results/mediumbreakdown.png)
 
+At both The Met and the Art Institute of Chicago, paintings are the most prominent medium, accounting for 48.84% and 44.81% of the artworks, respectively. The second most popular art medium is prints and engravings, taking up 14.05% of The Met and 17.18% of the Art Institute. Similarly, the two both have decorative arts as the medium least featured at their institutions, with 6.05% of artworks for The Met and 5.22% of artworks at the Art Institute of Chicago. Where the two institutions differ is in the proportions of sculpture and photography. The Art Institute of Chicago consists of 9.67% sculpture and 9.81% photography, while The Met's sculpture and photography proportions are 9.48% and 8.11%, respectively. While not significantly lower than Chicago's, it solidifies the Art Institute of Chicago as an institution that is more focused on other mediums, while The Met is a paintings-forward institution. However, The Met contains a greater number of artworks overall.
+
 ## Future Work
 
 ## Challenges
