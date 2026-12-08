@@ -17,6 +17,16 @@ rule record_fusion:
     shell: 
         "python scripts/record_fusion.py"
 
+rule question1:
+    input:
+        "results/met_fused.csv",
+        "results/chicago_fused.csv"
+    output:
+        "results/question1_results.txt",
+        "results/historicalperiodbreakdown.png"
+    shell:
+        "python scripts/question1.py"
+
 rule question3:
     input:
         "results/met_fused.csv",
