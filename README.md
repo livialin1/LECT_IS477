@@ -81,6 +81,16 @@ Timeliness: After integration, the timeliness of this data remains the same. It 
 
 The visualization shows that both the Met and the Art Institute of Chicago have similar distributions of artists across historical periods. For both museums, the largest proportion of artists falls within the 19th century, which is approximately 14.1% for The Met and 13.6% at the Art Institute of Chicago. The Early Modern period also has a similar representation, which is around 12% for both museums. However, as we look at the Early 20th century and onward, we realize that the Art Institute of Chicago has a higher proportion of artists. Both museums have very few artists in the Medieval period and before. Overall, the results suggest that there are similar artist distributions in general but the Art Institute of Chicago has a somewhat stronger representation of more recent artists. A limitation is that these results are based on artists’ birth and death years rather than the creation dates of individual artworks.
 
+#### 2. How does the representation of prominent artists differ across the museums based on the number of artworks that are attributed to each artist?
+!(/results/topartists.png)
+
+This first visualization shows the top ten artists by total artworks (across both museums), and where their artworks are located. Walker Evans has a staggering 7652 artworks at The Met alone, and leads this metric by far. Part of the reason he has so many pieces is that he was a photographer, and a significant portion of his catalogue was shot while working for the federal government. Outside of Walker Evans, we can see that the other top artists tend to have pieces present at both museums, and neither museum seems to have a monopoly over in this ranking. One point of interest is that the artists with the most pieces are not necessarily the most well known. For example, Claude Monet has only 88 pieces across The Met and the AIC, 41 and 47 pieces respectively, landing only as the artist with the 240th-most pieces. 
+
+!(/results/piecesperpartis.png)
+
+Next, we inspected how many pieces most artists had. We find out that at both museums, over 40% of artists represented have only one artwork. Overall, both museums have a similarly shaped distribution, but the AIC tends to have more pieces per artist. This can most easily be seen in the difference for one piece, and 11+ pieces. The cutoff of “11+” was decided by where the percentage at both The Met and AIC dropped below one, and it ended up segmenting nicely at 10. The Met has ~12% of artists having more than 10 pieces, where the AIC has ~15%. 
+
+
 
 ## Future Work
 
