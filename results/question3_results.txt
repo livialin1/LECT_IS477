@@ -1,0 +1,21 @@
+How does the distribution of artistic mediums, such as painting, sculpture, and photography vary across the institutions?
+
+Medium Count 
+                                   The Met  Art Institute of Chicago
+Painting                              6049                      4232
+Sculpture                             1365                       968
+Photography                           1273                      1069
+Printmaking / Engraving / Etching     2001                      1721
+Drawing / Illustration                1112                       874
+Architecture                           751                       550
+Design / Decorative Arts               902                       494
+
+Medium Percentage 
+                                   The Met  Art Institute of Chicago
+Painting                             49.56                     50.05
+Sculpture                            11.18                     11.45
+Photography                          10.43                     12.64
+Printmaking / Engraving / Etching    16.39                     20.35
+Drawing / Illustration                9.11                     10.34
+Architecture                          6.15                      6.50
+Design / Decorative Arts              7.39                      5.84

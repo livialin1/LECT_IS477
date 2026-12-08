@@ -1,10 +1,12 @@
 import pandas as pd
+
 import recordlinkage as rl
+from recordlinkage.index import Block
 
 # index and block
 def link_datasets(museum_df, getty_df, threshold=0.85):
-    indexer = rl.Index()
-    indexer.block("block_key")
+    indexer = Block(left_on=['block_key', "block_key_end"],
+                        right_on=['block_key', "block_key_end"])
     pairs = indexer.index(museum_df, getty_df)
     
     compare = rl.Compare()
@@ -58,6 +60,7 @@ def fuse_records(matched_df):
 
     fused_df["born"] = matched_df["born"]
     fused_df["died"] = matched_df["died"]
+    fused_df["artist_bio"] = matched_df["bio"]
     fused_df['basic_nationality'] = matched_df["basic nationality"]
     fused_df['type'] = matched_df["type"]
      
@@ -98,6 +101,10 @@ met_artists = (
 artists_clean["block_key"] = artists_clean["clean_name"].str[:3]
 chicago_artists["block_key"] = chicago_artists["clean_artist"].str[:3]
 met_artists["block_key"] = met_artists["clean_artist"].str[:3]
+
+artists_clean["block_key_end"] = artists_clean["clean_name"].str.split().str[-1].str[:3]
+chicago_artists["block_key_end"] = chicago_artists["clean_artist"].str.split().str[-1].str[:3]
+met_artists["block_key_end"] = met_artists["clean_artist"].str.split().str[-1].str[:3]
 
 # link & match
 chicago_candidates = link_datasets(chicago_artists, artists_clean, threshold=0.85)

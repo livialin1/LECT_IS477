@@ -2,8 +2,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-met = pd.read_csv("met_fused_old.csv")
-chicago = pd.read_csv("chicago_fused_old.csv")
+met = pd.read_csv("results/met_fused.csv")
+chicago = pd.read_csv("results/chicago_fused.csv")
+
 museums = {
     "The Met": met,
     "Art Institute of Chicago": chicago,
@@ -33,13 +34,16 @@ medium_percent = pd.DataFrame({
     for name, df in museums.items()
 })
 
-print("How does the distribution of artistic mediums, such as painting, sculpture, and photography vary across the institutions?")
-print("")
-print("Medium Count")
-print(medium_counts)
-print("")
-print("Medium Percentage")
-print(medium_percent)
+# print("How does the distribution of artistic mediums, such as painting, sculpture, and photography vary across the institutions?")
+# print("")
+# print("Medium Count")
+# print(medium_counts)
+# print("")
+# print("Medium Percentage")
+# print(medium_percent)
+
+
+# medium_percent.head()
 
 df_reset = medium_percent.reset_index()
 medium_col = df_reset.columns[0]
@@ -65,4 +69,9 @@ plt.ylabel("Percentage", fontsize=15)
 plt.title("Medium Breakdown: The Met vs. Art Institute of Chicago", fontsize=20, fontweight="bold")
 plt.legend(title="Museum")
 plt.tight_layout()
-plt.savefig('mediumbreakdown.png')
+plt.savefig('results/mediumbreakdown.png')
+#plt.show()
+
+with open('results/question3_results.txt', "wt") as f:
+      f.write(f'How does the distribution of artistic mediums, such as painting, sculpture, and photography vary across the institutions?\n' +
+              '\nMedium Count \n' + medium_counts.to_string() + '\n\nMedium Percentage \n' + medium_percent.to_string())
