@@ -115,6 +115,9 @@ We also encountered some challenges presented by the fact that there were differ
 
 ## References
 The Metropolitan Museum of Art Dataset: https://github.com/metmuseum 
+
 The Art Institute of Chicago Dataset: https://github.com/art-institute-of-chicago/api-data
+
 Artists dataset: https://vocab.getty.edu/
+
 https://www.metmuseum.org/essays/walker-evans-1903-1975 
