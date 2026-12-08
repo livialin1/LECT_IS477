@@ -122,7 +122,7 @@ After cleaning the datasets, we fused the institutions' datasets with the Artist
 
 ## Findings
 #### 1. How does the distribution of artworks across various historical periods differ from museum to museum? ####
-![A bar chart showing the distribution of artworks across historical periods.](/results/Historicalperiod.png)
+![A bar chart showing the distribution of artworks across historical periods.](/results/historicalperiodbreakdown.png)
 
 The visualization shows that both the Met and the Art Institute of Chicago have similar distributions of artists across historical periods. For both museums, a large proportion of artists falls within the 19th century, which is approximately 20.9% for The Met and 16.3% at the Art Institute of Chicago. The Early Modern period also has a relatively similar representation, which is around 15% for The Met and 12.2% for the Art Institute of Chicago. However, the Early 20th century shows a bigger difference, with The Met having a higher proportion of artists (approximately 24.5%) compared to the Art Institute of Chicago (17.7%). In contrast, the Art Institute of Chicago has a higher proportion of contemporary artists (approximately 20.8%) than The Met (9.8%). Both museums have very few artists in the Medieval period and before. Overall, the results suggest that there are similar artist distributions in general but the Art Institute of Chicago has a somewhat stronger representation of more recent artists. A limitation is that these results are based on artists’ birth and death years rather than the creation dates of individual artworks.
 
