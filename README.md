@@ -1,7 +1,10 @@
 # Understanding Art Institutions: The Metropolitan Museum of Art and the Art Institute of Chicago
 
 ## Contributors
-Erin Farraday, Livia Lin, Carlee White, Tiffany Chang
+* Erin Farraday
+* Livia Lin
+* Carlee White
+* Tiffany Chang
 
 ## Summary
 The goal of our project was to construct a unified database combining open-access datasets from the Art Institute of Chicago (AIC) and The Metropolitan Museum of Art (The Met) in New York, with an artist dataset including artists who have artworks in both the Art Institute and The Met. The motivation behind this project was to explore how two major cultural institutions represent artists, historical periods, and artistic movements through their collections, and how differences in their collection metadata can reveal distinct patterns of historical representation. Although both museums maintain extensive artwork collections, they use different metadata structures, classification systems, and documentation practices. By integrating these datasets, we aimed to create a common foundation for comparing their collections and identifying differences in how institutions represent artists and artworks.
