@@ -1,6 +1,7 @@
 # Title
 
 ## Contributors
+Erin Farraday, Livia Lin, Carlee White, Tiffany Chang
 
 ## Summary
 
