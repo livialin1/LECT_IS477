@@ -1,0 +1,4 @@
+INFO: Computed hash matches expected hash forData/imports/Artists.csv
+INFO: Computed hash matches expected hash forData/imports/AIofChicago.jsonl
+INFO: Computed hash matches expected hash forData/imports/Cleaned-Artists.csv
+INFO: Computed hash matches expected hash forData/imports/Cleaned-Met-Objects.csv
