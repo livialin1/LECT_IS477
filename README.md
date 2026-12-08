@@ -80,6 +80,8 @@ Timeliness: After integration, the timeliness of this data remains the same. It 
 
 ## Data Cleaning
 
+After cleaning the datasets, we fused the institutions' datasets with a dataset providing more information about artists. The datasets were preprocessed to include the columns we desired; then, using record linkage, the datasets were linked on the cleaned artist names column. Lastly, the art institutions datasets were both fused with the artists dataset matching their title, reference number, department, accession year, and artist information. The resulting datasets are used to answer our questions in the findings section. 
+
 ## Findings
 #### 1. How does the distribution of artworks across various historical periods differ from museum to museum? ####
 ![A bar chart showing the distribution of artworks across historical periods.](/results/historicalperiod.png)
