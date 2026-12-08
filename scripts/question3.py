@@ -2,8 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-met = pd.read_csv("met_fused.csv")
-chicago = pd.read_csv("chicago_fused.csv")
+met = pd.read_csv("met_fused_old.csv")
+chicago = pd.read_csv("chicago_fused_old.csv")
 museums = {
     "The Met": met,
     "Art Institute of Chicago": chicago,
