@@ -7,7 +7,7 @@
 ## Data Profile
 Our project uses three datasets to examine differences in artwork collections and artist representation between the Art Institute of Chicago (AIC) and The Metropolitan Museum of Art (The Met). The datasets include artwork records from both museums and artist information from the Getty Union List of Artist Names. The AIC and Met datasets primarily focus on individual artworks, while Getty ULAN provides standardized information about artists. Combining these sources allows us to connect individual artists with their artwork records and conduct comparative analysis of the two museums’ collections. Each dataset provides different types of information and has distinct structural characteristics, metadata conventions, and limitations. 
 
-1. Art Institute of Chicago Dataset
+### 1. Art Institute of Chicago Dataset
 Source: https://github.com/art-institute-of-chicago/api-data
 
 Specific File: https://github.com/art-institute-of-chicago/api-data/blob/main/getting-started/allArtworks.jsonl
@@ -20,10 +20,10 @@ Although the selected dataset contains all of the museum’s artworks, its limit
 	
 Regarding licensing, the data in the AIC repository may have varying licenses depending on the data type and source. Therefore, we must consider the applicable licensing conditions and provide appropriate attribution when using the information.
 
-2. Metropolitan Museum of Art Dataset
-	Source: https://github.com/metmuseum/openaccess
+### 2. Metropolitan Museum of Art Dataset
+Source: https://github.com/metmuseum/openaccess
 
-	Specific File: https://github.com/metmuseum/openaccess/blob/master/MetObjects.csv
+Specific File: https://github.com/metmuseum/openaccess/blob/master/MetObjects.csv
 
 The Metropolitan Museum of Art provides an open-dataset that contains information about more than 470,000 pieces of art in its collection. We acquired the dataset as a CSV file, where each row represents an artwork and each column represents an attribute of that artwork. This dataset contains a much wider range of attributes than the Art Institute of Chicago dataset. It includes artwork titles, object numbers, departments, artist names, nationalities, birth and death dates, artwork accession years, mediums, and artwork classifications. The attributes contain categorical variables that describe different elements of the artworks, as well as numerical and textual data.
 
@@ -33,12 +33,12 @@ This dataset supports our research questions because it provides important infor
 
 The Met’s open-access dataset is released under the Creative Commons Zero designation, which allows the data within to be reused, modified, and distributed, and it is not restricted in these ways under copyright. Attribution is not required under CC0, but we identify and cite The Met as the original provider of data. This allows us to maintain transparency and document the provenance of our data.
 
-3. Getty Union List of Artist Names (ULAN) Dataset
-	Source: https://data.getty.edu/
+### 3. Getty Union List of Artist Names (ULAN) Dataset
+Source: https://data.getty.edu/
 
-	Specific Query: 5.19 Artists with Name, Bio, Nationality, Type
+Specific Query: No longer available, but result here: [Artists.csv](Data/imports/Artists.csv)
 	
-The Getty Union List of Artist Names (ULAN) is a structured vocabulary that gives standardized identifying information about artists. This dataset was acquired by using a predefined query that was available on the Getty vocabularies website and we exported the results as a CSV file. This dataset is stored in our GitHub as [Artists.csv](Data/imports/Artists.csv). It contains 5 attributes: artist identifier, name, biography, nationality, and record type. This dataset was also pulled in to OpenRefine for cleaning, as well as extraction of birth and death years of the artists. The resulting dataset is available as [Cleaned-Artists.csv](Data/imports/Cleaned-Artists.csv), and the corresponding OpenRefine history as [artists-OpenRefine-history.json](Data/imports/artists-OpenRefine-history.json). This dataset contains artist-level information, unlike the Chicago and Met datasets. 
+The Getty Union List of Artist Names (ULAN) is a structured vocabulary that gives standardized identifying information about artists. This dataset was acquired by using a predefined query that was available on the Getty vocabularies website, and as a CSV file. Their website and databases were migrated to a new platform during the duration of this project, so the pre-made query no longer exists. However, the originally downloaded dataset is stored in our GitHub as [Artists.csv](Data/imports/Artists.csv). It contains 5 attributes: artist identifier, name, biography, nationality, and record type. This dataset was also pulled in to OpenRefine for cleaning, as well as extraction of birth and death years of the artists. The resulting dataset is available as [Cleaned-Artists.csv](Data/imports/Cleaned-Artists.csv), and the corresponding OpenRefine history as [artists-OpenRefine-history.json](Data/imports/artists-OpenRefine-history.json). This dataset contains artist-level information, unlike the Chicago and Met datasets. 
 	
 This dataset is characterized by its standardized representation of various artist identities. The name field provides a common attribute that allows us to link records across the 3 datasets and the ULAN identifiers make the individual artists distinguishable. There were some differences in naming conventions, punctuation, and spelling, which made the record linkage process a bit more complicated. There was also some biographical information that was stored as textual data which meant that some extra processing was necessary to extract some information like artists’ birth and death years.
 	
@@ -46,7 +46,7 @@ This dataset works well with the Chicago and Met datasets because it gives us mo
 	
 The Getty ULAN dataset is released under the Open Data Commons Attribution License, which allows use, modification, and redistribution of the data. It does require that proper attribution is given to the original source. In this project, we acknowledge that Getty is the original data provider and we’ve documented the source of the dataset to maintain transparency, reproducibility, and ethical data handling. 
 
-4. Data Science Lifecycle and FAIR Principles
+### 4. Data Science Lifecycle and FAIR Principles
 
 To begin, we identified our data needs based on the research questions that we wanted to answer. Throughout the data discovery and acquisition stage, we pinpointed 3 complementary datasets. We then evaluated whether they were suitable in terms of relevance, accessibility, quality, and if they were useful for comparative analysis. Data cleaning operations were performed to address any missing values, formatting inconsistencies, and naming convention differences. After that, we used schema integration and record linkage to combine the artwork records with artist-level information to allow us to perform comparative analysis of the 2 museums.
 
