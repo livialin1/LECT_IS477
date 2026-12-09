@@ -30,7 +30,7 @@ Source: https://github.com/art-institute-of-chicago/api-data
 
 Specific File: https://github.com/art-institute-of-chicago/api-data/blob/main/getting-started/allArtworks.jsonl
 	
-The Art Institute of Chicago provides multiple options for downloading its data, and we chose to use a pre-prepared JSONL file containing records for every artwork in its collection, although with a limited number of features about each piece. The dataset includes artwork title, main reference numbers, departments, and artist titles. JSONL is a structured format where each line represents an individual JSON object, allowing the records to be imported and processed using Python. For example, the dataset can be read using `pd.read_json(“name”, lines = True)`
+The Art Institute of Chicago provides multiple options for downloading its data, and we chose to use a pre-prepared JSONL file containing records for every artwork in its collection, although with a limited number of features about each piece. The dataset includes artwork title, main reference numbers, departments, and artist titles. JSONL is a structured format where each line represents an individual JSON object, allowing the records to be imported and processed using Python. 
 	
 One important characteristic of this dataset is its Main Reference Number field, which comprises the artwork’s accession year, a period, and a number that uniquely identifies the piece. We use this field to extract accession years during the data cleaning process. This was performed in Python and first documented in [Data-Cleaning-Record-Linkage.ipynb](Code/Data-Cleaning-Record-Linkage.ipynb), We also standardized artist names by removing punctuation that could interfere with record linkage across the three datasets.
 	
@@ -179,6 +179,17 @@ We also encountered some challenges presented by the fact that there were differ
 Runtime proved a large struggle during the testing of our code. Blocking was employed, and was expanded to two keys in order to reduce runtime to a reasonable time. This lost some matched pairs, but we felt it was worth it for the experience, rather than having an almost 20-minute runtime anytime we needed to edit or test something. 
 
 ## Reproducing
+### GitHub Structure
+```
+Code/ 		# storage of initial code, work done here
+Data/		# holds data created from running scripts that is not the final product
+	imports 	# holds original and OpenRefine-cleaned version of the data
+results/	# generated data, figures, fused datasets
+scripts/	# code ready to run, transferred from Code
+```
+
+Imported data are preserved in `Data/imports`, and are not edited in python. Cleaning, checking, and analysis are performed by scripts in `scripts/` with outputs written to `Data/` or `results/`. This separation makes sure that certain folders are kept safe from possible editing. 
+
 ### Imports and Cleaning
 The initial download of the Artists dataset is no longer available, but the original file is available as [Artists.csv](Data/imports/Artists.csv). This was then processed in OpenRefine with history [artists-OpenRefine-history.json](Data/imports/artists-OpenRefine-history.json), and output [Cleaned-Artists.csv](Data/imports/Cleaned-Artists.csv).
 
@@ -193,6 +204,68 @@ The snakemake file is available at [Snakefile](Snakefile), and contains a runall
 
 The outputs include cleaned data, fused data, tabular forms of our analysis, charts from our analysis, and information on the hashing. 
 
+### Instructions for Reproduction
+#### Step 1: Clone the Repository
+```bash
+git clone https://github.com/livialin1/LECT_IS477.git
+cd LECT_IS477
+```
+
+#### Step 2: Set up the Python Environment
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+#### Step 3: Check Files
+Check that `LECT_IS477/` contains (at minimum) the following files:
+
+- Snakefile
+- requirements.txt
+
+Check that `Data/imports/` contains (at minimum) the following files:
+
+- AIofChicago.jsonl
+- Artists.csv
+- Cleaned-Artists.csv
+- Cleaned-Met-Objects.csv
+
+Check that `scripts/` contains the following files:
+
+- ChicagoCleaning.py
+- checkfused.py
+- checkimports.py
+- hashing.py
+- question1.py
+- question2.py
+- question3.py
+- record_fusion.py
+
+#### Step 4: Run Snakefile
+Run the "runall" rule in the Snakefile:
+```bash
+! snakemake --cores 1
+```
+
+#### Step 5: Verify Outputs
+After running, confirm the following files exist:
+```
+Data/Cleaned-Chicago.csv
+results/chicago_fused.csv
+results/chicagohash.txt
+results/fusedhashes.txt
+results/historicalperiodbreakdown.png
+results/importshashes.txt
+results/mediumbreakdown.png
+results/met_fused.csv
+results/piecesperartist.png
+results/question1_results.txt
+results/question2_results.txt
+results/question3_results.txt
+results/topartists.png
+```
+
 ## References
 The Metropolitan Museum of Art Dataset: https://github.com/metmuseum 
 
@@ -201,3 +274,35 @@ The Art Institute of Chicago Dataset: https://github.com/art-institute-of-chicag
 Artists dataset: https://vocab.getty.edu/
 
 OpenRefine software: https://openrefine.org
+
+## Licensing
+### Code Licensing
+This project's code is released under the MIT License. See [LICENSE](LICENSE).
+
+### Data Licensing
+The Met
+
+- Source: The Metropolitan Museum of Art
+- License: Creative Commons Zero v1.0 Universal
+- Terms: Available for commercial use, modification, distribution, and private use
+- Citation: The Metropolitan Museum of Art's CC0 select datasets
+
+The Art Institute of Chicago
+
+- Source: The Art Institute of Chicago
+- License: 
+	- Creative Commons Zero (CC0) 1.0
+	- the Terms and Conditions of artic.edu
+- Terms:  
+  - Available for commercial use, modification, distribution, and private use
+  - the Terms and Conditions of artic.edu
+- Attribution: The Art Institute of Chicago
+
+Getty Artists (ULAN)
+
+ - Source: Getty Vocabularies
+ - License: CC0
+ - Terms: "This dataset is available under CC0: you can use this data however you like without asking for permission."[^2]
+ - Attribution: Contains information from the Getty Vocabularies or Art & Architecture Thesaurus (AAT), Getty Thesaurus of Geographic Names (TGN), Union List of Artist Names (ULAN), which is made available under CC0, consulted 11/17/2026.
+
+[^2]: https://data.getty.edu/vocabularies/docs/#licensing
