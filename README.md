@@ -283,14 +283,14 @@ OpenRefine software: https://openrefine.org
 This project's code is released under the MIT License. See [LICENSE](LICENSE).
 
 ### Data Licensing
-The Met
+#### The Met
 
 - Source: The Metropolitan Museum of Art
 - License: Creative Commons Zero v1.0 Universal
 - Terms: Available for commercial use, modification, distribution, and private use
 - Citation: The Metropolitan Museum of Art's CC0 select datasets
 
-The Art Institute of Chicago
+#### The Art Institute of Chicago
 
 - Source: The Art Institute of Chicago
 - License: 
@@ -301,7 +301,7 @@ The Art Institute of Chicago
   - the Terms and Conditions of artic.edu
 - Attribution: The Art Institute of Chicago
 
-Getty Artists (ULAN)
+#### Getty Artists (ULAN)
 
  - Source: Getty Vocabularies
  - License: CC0
@@ -309,3 +309,13 @@ Getty Artists (ULAN)
  - Attribution: Contains information from the Getty Vocabularies or Art & Architecture Thesaurus (AAT), Getty Thesaurus of Geographic Names (TGN), Union List of Artist Names (ULAN), which is made available under CC0, consulted 11/17/2026.
 
 [^2]: Quoted from here: https://data.getty.edu/vocabularies/docs/#licensing
+
+### Third-Party Software
+- OpenRefine: BSD 3-Clause "New" or "Revised" License
+- pandas: BSD 3-Clause "New" or "Revised" License
+- recordlinkage: BSD 3-Clause "New" or "Revised" License
+- numpy: modified BSD license - https://github.com/numpy/numpy/blob/main/LICENSE.txt
+- seaborn: BSD 3-Clause "New" or "Revised" License
+- matplotlib: PSF License - https://matplotlib.org/stable/project/license.html
+- hashlib: BSD 3-Clause License
+- jupyter: 3-Clause BSD License
