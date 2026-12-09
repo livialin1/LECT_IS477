@@ -305,4 +305,4 @@ Getty Artists (ULAN)
  - Terms: "This dataset is available under CC0: you can use this data however you like without asking for permission."[^2]
  - Attribution: Contains information from the Getty Vocabularies or Art & Architecture Thesaurus (AAT), Getty Thesaurus of Geographic Names (TGN), Union List of Artist Names (ULAN), which is made available under CC0, consulted 11/17/2026.
 
-[^2]: https://data.getty.edu/vocabularies/docs/#licensing
+[^2]: Quoted from here: https://data.getty.edu/vocabularies/docs/#licensing
