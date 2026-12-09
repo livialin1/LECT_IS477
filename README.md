@@ -220,27 +220,30 @@ pip install -r requirements.txt
 
 #### Step 3: Check Files
 Check that `LECT_IS477/` contains (at minimum) the following files:
-
-- Snakefile
-- requirements.txt
+```
+Snakefile
+requirements.txt
+```
 
 Check that `Data/imports/` contains (at minimum) the following files:
-
-- AIofChicago.jsonl
-- Artists.csv
-- Cleaned-Artists.csv
-- Cleaned-Met-Objects.csv
+```
+AIofChicago.jsonl
+Artists.csv
+Cleaned-Artists.csv
+Cleaned-Met-Objects.csv
+```
 
 Check that `scripts/` contains the following files:
-
-- ChicagoCleaning.py
-- checkfused.py
-- checkimports.py
-- hashing.py
-- question1.py
-- question2.py
-- question3.py
-- record_fusion.py
+```
+ChicagoCleaning.py
+checkfused.py
+checkimports.py
+hashing.py
+question1.py
+question2.py
+question3.py
+record_fusion.py
+```
 
 #### Step 4: Run Snakefile
 Run the "runall" rule in the Snakefile:
