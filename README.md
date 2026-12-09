@@ -314,8 +314,11 @@ This project's code is released under the MIT License. See [LICENSE](LICENSE).
 - OpenRefine: BSD 3-Clause "New" or "Revised" License
 - pandas: BSD 3-Clause "New" or "Revised" License
 - recordlinkage: BSD 3-Clause "New" or "Revised" License
-- numpy: modified BSD license - https://github.com/numpy/numpy/blob/main/LICENSE.txt
+- numpy: modified BSD license [^3]
 - seaborn: BSD 3-Clause "New" or "Revised" License
-- matplotlib: PSF License - https://matplotlib.org/stable/project/license.html
+- matplotlib: PSF License [^4]
 - hashlib: BSD 3-Clause License
 - jupyter: 3-Clause BSD License
+
+[^3]: Details here: https://github.com/numpy/numpy/blob/main/LICENSE.txt
+[^4]: Details here: https://matplotlib.org/stable/project/license.html
